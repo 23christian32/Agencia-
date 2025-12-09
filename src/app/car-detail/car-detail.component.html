@@ -1,0 +1,39 @@
+<div class="page-container" *ngIf="vehiculo() as v">
+    <div class="back-link animate-fade-in-up">
+        <a routerLink="/catalog">← Volver al Inventario</a>
+    </div>
+
+    <div class="car-detail-grid animate-fade-in-up">
+        <div class="image-section premium-card">
+            <img [src]="v.imagen_url" [alt]="v.marca + ' ' + v.modelo">
+        </div>
+
+        <div class="info-section premium-card">
+            <h1 class="gradient-text">{{ v.marca }} {{ v.modelo }}</h1>
+            <span class="year">{{ v.anio }}</span>
+
+            <div class="price-tag gradient-text-gold">
+                {{ v.precio | currency }}
+            </div>
+
+            <div class="specs-box">
+                <h3>Especificaciones</h3>
+                <p>{{ v.especificaciones }}</p>
+            </div>
+
+            <div class="description">
+                <h3>Descripción</h3>
+                <p>{{ v.descripcion }}</p>
+            </div>
+
+            <div class="actions">
+                <a routerLink="/contact" class="btn-premium">Consultar Ahora</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div *ngIf="!vehiculo()" class="loading">
+    <p>Cargando detalles del vehículo...</p>
+</div>

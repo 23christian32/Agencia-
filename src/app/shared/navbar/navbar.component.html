@@ -1,0 +1,34 @@
+<nav class="navbar" [class.expanded]="isMenuOpen">
+    <div class="container">
+        <a routerLink="/" class="brand">AGENCIA<span class="dot">.</span></a>
+
+        <button class="mobile-toggle" (click)="toggleMenu()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <div class="nav-links" [class.active]="isMenuOpen">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+            <a routerLink="/catalog" routerLinkActive="active">Inventario</a>
+            <a routerLink="/contact" routerLinkActive="active">Contacto</a>
+
+            <!-- Links de Admin (Solo visibles si es admin) -->
+            <ng-container *ngIf="authService.esAdmin()">
+                <a routerLink="/admin" routerLinkActive="active">Admin</a>
+                <a routerLink="/admin/contacts" routerLinkActive="active">Mensajes</a>
+            </ng-container>
+
+            <!-- Boton de Login/Logout -->
+            <ng-container *ngIf="usuarioActual$ | async as usuario; else loginTemplate">
+                <div class="user-menu">
+                    <span class="username">{{ usuario.nombre_usuario }}</span>
+                    <button (click)="cerrarSesion()" class="logout-btn">Salir</button>
+                </div>
+            </ng-container>
+            <ng-template #loginTemplate>
+                <a routerLink="/login" routerLinkActive="active" class="login-btn">Iniciar Sesión</a>
+            </ng-template>
+        </div>
+    </div>
+</nav>

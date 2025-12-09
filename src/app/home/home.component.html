@@ -1,0 +1,68 @@
+<div class="landing-container">
+    <!-- Hero Section - Full Screen -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Vive lo <span class="highlight">Extraordinario</span></h1>
+            <p>Descubre una colección curada de los mejores automóviles del mundo. Rendimiento, lujo y estilo
+                redefinidos.</p>
+            <div class="cta-group">
+                <button class="btn-primary" routerLink="/catalog">Ver Inventario</button>
+                <button class="btn-secondary" routerLink="/contact">Agendar Prueba</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Vehicles - Clean Display -->
+    <section class="featured-simple">
+        <div class="section-header">
+            <h2>Vehículos Destacados</h2>
+            <p>Seleccionados especialmente para ti</p>
+        </div>
+        <div class="vehicles-showcase">
+            <div class="vehicle-item" *ngFor="let vehiculo of vehiculosDestacados; let i = index"
+                [style.animation-delay]="(i * 0.2) + 's'">
+                <div class="vehicle-image" [style.backgroundImage]="'url(' + vehiculo.imagen + ')'"></div>
+                <div class="vehicle-info">
+                    <h3>{{ vehiculo.nombre }}</h3>
+                    <p class="specs">{{ vehiculo.especificaciones }}</p>
+                    <span class="price">{{ vehiculo.precio }}</span>
+                    <div class="vehicle-actions">
+                        <button class="btn-view" routerLink="/catalog">Ver Detalles</button>
+                        <button class="btn-buy" routerLink="/login">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Most Purchased Models -->
+    <section class="best-sellers">
+        <div class="section-header">
+            <h2>Modelos Más Comprados</h2>
+            <p>Los favoritos de nuestros clientes</p>
+        </div>
+        <div class="bestseller-grid">
+            <div class="bestseller-card" *ngFor="let vehiculo of masVendidos; let i = index"
+                [style.animation-delay]="(i * 0.15) + 's'">
+                <div class="rank">#{{ i + 1 }}</div>
+                <div class="bestseller-image" [style.backgroundImage]="'url(' + vehiculo.imagen + ')'"></div>
+                <div class="bestseller-details">
+                    <h4>{{ vehiculo.nombre }}</h4>
+                    <p class="sales">{{ vehiculo.ventas }} vendidos</p>
+                    <span class="price">{{ vehiculo.precio }}</span>
+                    <button class="btn-buy-small" routerLink="/login">Comprar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="service-card" *ngFor="let servicio of servicios">
+            <div class="icon">{{ servicio.icon }}</div>
+            <h3>{{ servicio.titulo }}</h3>
+            <p>{{ servicio.descripcion }}</p>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,56 @@
+<div class="page-container">
+    <div class="admin-header animate-fade-in-up">
+        <h1 class="gradient-text">Mensajes de Contacto</h1>
+        <p>Gestiona las consultas recibidas de los clientes.</p>
+    </div>
+
+    <div *ngIf="cargando" class="loading-state premium-card animate-fade-in-up">
+        <p>Cargando mensajes...</p>
+    </div>
+
+    <div *ngIf="!cargando && contactos.length === 0" class="empty-state premium-card animate-fade-in-up">
+        <p>No hay mensajes nuevos.</p>
+    </div>
+
+    <div *ngIf="!cargando && contactos.length > 0" class="contacts-grid animate-fade-in-up">
+        <div *ngFor="let contacto of contactos" class="contact-card premium-card">
+            <div class="card-header">
+                <div class="contact-info">
+                    <h3>{{ contacto.nombre }}</h3>
+                    <div class="date">{{ formatearFecha(contacto.creado_en) }}</div>
+                </div>
+                <button class="btn-delete" (click)="eliminarContacto(contacto.id!, contacto.nombre)"
+                    title="Eliminar mensaje">
+                    <i class="fas fa-trash-alt"></i> Eliminar
+                </button>
+            </div>
+
+            <div class="card-body">
+                <div class="info-row">
+                    <span class="label">Correo:</span>
+                    <a [href]="'mailto:' + contacto.correo" class="value link">{{ contacto.correo }}</a>
+                </div>
+
+                <div class="info-row" *ngIf="contacto.telefono">
+                    <span class="label">Teléfono:</span>
+                    <a [href]="'tel:' + contacto.telefono" class="value link">{{ contacto.telefono }}</a>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Asunto:</span>
+                    <span class="value">{{ contacto.asunto || 'Sin asunto' }}</span>
+                </div>
+
+                <div class="info-row" *ngIf="contacto.interes">
+                    <span class="label">Interés:</span>
+                    <span class="badge">{{ contacto.interes }}</span>
+                </div>
+
+                <div class="message-section">
+                    <span class="label">Mensaje:</span>
+                    <p class="message">{{ contacto.mensaje }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

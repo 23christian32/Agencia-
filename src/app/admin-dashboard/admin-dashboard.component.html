@@ -1,0 +1,112 @@
+<div class="page-container">
+    <div class="admin-header animate-fade-in-up">
+        <h1 class="gradient-text">Panel de Administración</h1>
+        <button (click)="alternarFormulario()" class="btn-premium">
+            {{ mostrarFormulario ? '✕ Cancelar' : '+ Agregar Nuevo Vehículo' }}
+        </button>
+    </div>
+
+    <!-- Formulario de Agregar/Editar Vehículo -->
+    <div class="add-vehicle-form premium-card animate-fade-in-up" *ngIf="mostrarFormulario">
+        <h2 class="gradient-text-gold">{{ editandoVehiculo ? 'Editar Vehículo' : 'Agregar Nuevo Vehículo' }}</h2>
+        <form #carForm="ngForm" (ngSubmit)="enviarFormulario()" class="vehicle-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="make">Marca</label>
+                    <input type="text" id="make" name="make" [(ngModel)]="nuevoVehiculo.marca" required
+                        class="input-premium">
+                </div>
+                <div class="form-group">
+                    <label for="model">Modelo</label>
+                    <input type="text" id="model" name="model" [(ngModel)]="nuevoVehiculo.modelo" required
+                        class="input-premium">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="year">Año</label>
+                    <input type="number" id="year" name="year" [(ngModel)]="nuevoVehiculo.anio" required
+                        class="input-premium">
+                </div>
+                <div class="form-group">
+                    <label for="price">Precio</label>
+                    <input type="number" id="price" name="price" [(ngModel)]="nuevoVehiculo.precio" required
+                        class="input-premium">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="image_url">URL de la Imagen</label>
+                <input type="url" id="image_url" name="image_url" [(ngModel)]="nuevoVehiculo.imagen_url" required
+                    class="input-premium">
+            </div>
+
+            <div class="form-group">
+                <label for="specs">Especificaciones (ej. V8 • 500HP)</label>
+                <input type="text" id="specs" name="specs" [(ngModel)]="nuevoVehiculo.especificaciones" required
+                    class="input-premium">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Descripción</label>
+                <textarea id="description" name="description" [(ngModel)]="nuevoVehiculo.descripcion" rows="3" required
+                    class="input-premium"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" [disabled]="carForm.invalid || enviando" class="btn-premium">
+                    {{ enviando ? 'Guardando...' : (editandoVehiculo ? 'Actualizar Vehículo' : 'Agregar Vehículo') }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="dashboard-stats animate-fade-in-up">
+        <div class="stat-card premium-card">
+            <h3>Total de Vehículos</h3>
+            <p class="stat-number gradient-text-gold">{{ vehiculos.length }}</p>
+        </div>
+        <div class="stat-card premium-card">
+            <h3>Listados Activos</h3>
+            <p class="stat-number gradient-text-gold">{{ vehiculos.length }}</p>
+        </div>
+    </div>
+
+    <!-- Lista de Inventario -->
+    <div class="inventory-list premium-card animate-fade-in-up">
+        <h2 class="gradient-text">Gestión de Inventario</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Vehículo</th>
+                        <th>Año</th>
+                        <th>Precio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let vehiculo of vehiculos">
+                        <td>#{{ vehiculo.id }}</td>
+                        <td>
+                            <div class="car-info">
+                                <img [src]="vehiculo.imagen_url" alt="thumbnail" class="thumbnail">
+                                <span>{{ vehiculo.marca }} {{ vehiculo.modelo }}</span>
+                            </div>
+                        </td>
+                        <td>{{ vehiculo.anio }}</td>
+                        <td>{{ vehiculo.precio | currency }}</td>
+                        <td>
+                            <button class="btn-action" (click)="editarVehiculo(vehiculo)">Editar</button>
+                            <button class="btn-action delete"
+                                (click)="eliminarVehiculo(vehiculo.id!, vehiculo.marca + ' ' + vehiculo.modelo)">Eliminar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

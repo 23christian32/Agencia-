@@ -1,0 +1,52 @@
+<div class="form-container">
+    <div class="form-header">
+        <h1>Agregar Nuevo Vehículo</h1>
+        <a routerLink="/admin" class="back-link">Cancelar</a>
+    </div>
+
+    <form #carForm="ngForm" (ngSubmit)="enviarFormulario(carForm)" class="car-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="make">Marca</label>
+                <input type="text" id="make" name="make" [(ngModel)]="vehiculo.marca" required>
+            </div>
+            <div class="form-group">
+                <label for="model">Modelo</label>
+                <input type="text" id="model" name="model" [(ngModel)]="vehiculo.modelo" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="year">Año</label>
+                <input type="number" id="year" name="year" [(ngModel)]="vehiculo.anio" required>
+            </div>
+            <div class="form-group">
+                <label for="price">Precio</label>
+                <input type="number" id="price" name="price" [(ngModel)]="vehiculo.precio" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="image_url">URL de la Imagen</label>
+            <input type="url" id="image_url" name="image_url" [(ngModel)]="vehiculo.imagen_url" required>
+        </div>
+
+        <div class="form-group">
+            <label for="specs">Especificaciones (ej. V8 • 500HP)</label>
+            <input type="text" id="specs" name="specs" [(ngModel)]="vehiculo.especificaciones" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Descripción</label>
+            <textarea id="description" name="description" [(ngModel)]="vehiculo.descripcion" rows="4"
+                required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" [disabled]="carForm.invalid || enviando" class="btn-submit">
+                {{ enviando ? 'Guardando...' : 'Agregar Vehículo' }}
+            </button>
+        </div>
+    </form>
+</div>

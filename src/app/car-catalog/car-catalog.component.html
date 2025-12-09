@@ -1,0 +1,23 @@
+<div class="page-container">
+    <div class="header animate-fade-in-up">
+        <h1 class="gradient-text">Nuestro Inventario</h1>
+        <p>Explora nuestra colección exclusiva de vehículos premium.</p>
+    </div>
+
+    <div class="car-grid">
+        <div class="premium-card" *ngFor="let vehiculo of vehiculos">
+            <div class="card-image" [style.backgroundImage]="'url(' + vehiculo.imagen_url + ')'"></div>
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
+                    <span class="year">{{ vehiculo.anio }}</span>
+                </div>
+                <p class="specs">{{ vehiculo.especificaciones }}</p>
+                <div class="card-footer">
+                    <span class="price">{{ vehiculo.precio | currency }}</span>
+                    <a [routerLink]="['/cars', vehiculo.id]" class="btn-premium-outline">Ver Detalles</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
